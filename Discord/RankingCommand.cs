@@ -13,7 +13,7 @@ public class RankingCommand : InteractionModuleBase<SocketInteractionContext>
         _rankingService = rankingService;
     }
 
-    [SlashCommand("ranking", "Wyświetla aktualny ranking TFT")]
+    [SlashCommand("ranking", "Wyświetla aktualny ranking TFT", runMode: RunMode.Async)]
     public async Task RankingAsync()
     {
         await DeferAsync();
