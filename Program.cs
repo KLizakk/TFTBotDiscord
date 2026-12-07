@@ -20,7 +20,7 @@ builder.Services.Configure<PlayerSettings>(
 
 builder.Services.AddHttpClient<RiotApiService>();
 builder.Services.AddTransient<RankingService>();
-
+builder.Services.AddTransient<MetaTFTScraper>();
 builder.Services.AddSingleton<DiscordSocketClient>(_ =>
     new DiscordSocketClient(
         new DiscordSocketConfig
@@ -40,7 +40,16 @@ var discordBot = host.Services.GetRequiredService<DiscordBotService>();
 
 await discordBot.StartAsync();
 
-Console.WriteLine("Naciśnij ENTER, aby wyłączyć bota.");
-Console.ReadLine();
+var lifetime = host.Services.GetRequiredService<IHostApplicationLifetime>();
+
+try
+{
+    await Task.Delay(Timeout.Infinite, lifetime.ApplicationStopping);
+}
+catch (OperationCanceledException)
+{
+    // Normalne zamknięcie aplikacji.
+}
 
 await discordBot.StopAsync();
+
