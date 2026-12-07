@@ -45,7 +45,7 @@ public class DiscordBotService
         await _client.LoginAsync(TokenType.Bot, token);
         await _client.StartAsync();
 
-        Console.WriteLine("Uruchomiono klienta Discord.");
+        
     }
 
     private async Task RegisterCommandsAsync()
