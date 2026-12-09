@@ -14,7 +14,6 @@
     <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Playwright" Version="1.65.2" />
 	  <None Update="appsettings.json">
 	
 		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
