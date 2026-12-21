@@ -40,7 +40,6 @@ var discordBot = host.Services.GetRequiredService<DiscordBotService>();
 
 await discordBot.StartAsync();
 
-Console.WriteLine("Naciśnij ENTER, aby wyłączyć bota.");
-Console.ReadLine();
 
-await discordBot.StopAsync();
+
+await host.RunAsync();
